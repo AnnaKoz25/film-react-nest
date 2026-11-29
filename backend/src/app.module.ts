@@ -17,6 +17,7 @@ import { FilmsRepository } from './repository/films.repository';
     ConfigModule.forRoot({
       isGlobal: true,
       cache: true,
+      envFilePath: '.env',
     }),
     //раздача статических файлов из public
     ServeStaticModule.forRoot({
