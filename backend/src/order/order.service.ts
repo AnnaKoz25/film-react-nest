@@ -17,10 +17,6 @@ export class OrderService {
   constructor(private readonly repository: FilmsRepository) {}
 
   async orderTickets(dtoReq: createOrderDtoReq) {
-    if (!dtoReq.email || !dtoReq.phone || dtoReq.tickets.length <= 0) {
-      throw new BadRequestException();
-    }
-
     const resultItems: ResultDto[] = [];
     for (const ticket of dtoReq.tickets) {
       const film = await this.repository.findFilmById(ticket.film);
@@ -32,13 +28,7 @@ export class OrderService {
         throw new NotFoundException('Сеанс не найден');
       }
 
-      if (
-        ticket.row < 1 ||
-        ticket.row > session.rows ||
-        ticket.seat < 1 ||
-        ticket.seat > session.seats ||
-        ticket.price < 0
-      ) {
+      if (ticket.row > session.rows || ticket.seat > session.seats) {
         throw new BadRequestException();
       }
       const seatCoordinate = `${ticket.row}:${ticket.seat}`;
