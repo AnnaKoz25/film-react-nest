@@ -3,7 +3,6 @@ import { ServeStaticModule } from '@nestjs/serve-static';
 import { ConfigModule } from '@nestjs/config';
 import * as path from 'node:path';
 
-
 import { FilmsController } from './films/films.controller';
 import { OrderController } from './order/order.controller';
 import { FilmsService } from './films/films.service';
@@ -22,12 +21,9 @@ import { DatabaseOrmModule } from './database/dbOrm.module';
       serveRoot: '/content/afisha',
       rootPath: path.join(__dirname, '..', 'public', 'content', 'afisha'),
     }),
-    DatabaseOrmModule
+    DatabaseOrmModule,
   ],
   controllers: [FilmsController, OrderController],
-  providers: [
-    FilmsService,
-    OrderService,
-  ],
+  providers: [FilmsService, OrderService],
 })
 export class AppModule {}

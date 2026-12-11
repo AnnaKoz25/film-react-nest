@@ -1,35 +1,35 @@
-import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from "typeorm";
-import { Schedule } from "./schedule.entity";
+import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
+import { Schedule } from './schedule.entity';
 
 @Entity('films')
 export class Film {
-    @PrimaryGeneratedColumn('uuid')
-    id: string
+  @PrimaryGeneratedColumn('uuid')
+  id: string;
 
-    @Column('float')
-    rating: number
+  @Column('float')
+  rating: number;
 
-    @Column()
-    director: string
+  @Column()
+  director: string;
 
-    @Column('simple-array')
-    tags: string[]
+  @Column('simple-array')
+  tags: string[];
 
-    @Column()
-    image: string
+  @Column()
+  image: string;
 
-    @Column()
-    cover: string
+  @Column()
+  cover: string;
 
-    @Column()
-    title: string
+  @Column()
+  title: string;
 
-    @Column()
-    about: string
+  @Column()
+  about: string;
 
-    @Column()
-    description: string
+  @Column()
+  description: string;
 
-    @OneToMany(() => Schedule, (schedule) => schedule.film)
-    schedule: Schedule[]
+  @OneToMany(() => Schedule, (schedule) => schedule.film)
+  schedule: Schedule[];
 }
