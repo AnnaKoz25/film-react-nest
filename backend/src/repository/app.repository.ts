@@ -3,7 +3,7 @@ import { Repository } from "typeorm";
 import { Injectable } from "@nestjs/common";
 
 
-import { IFilm } from "../films/schemas/film.schema";
+import { IFilm } from "../films/types/types";
 import { FilmsRepository } from "./films.repository";
 import { Film } from "../films/entities/film.entity";
 import { Schedule } from "../films/entities/schedule.entity";

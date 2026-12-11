@@ -1,4 +1,4 @@
-import { IFilm } from '../films/schemas/film.schema';
+import { IFilm } from '../films/types/types';
 /**инструкция требует разделить FilmsRepository и AppRepository,
  * класс и все методы - абстрактные, будут реализованы в AppRepository,
  * возвращаемые промисы взяли из dto

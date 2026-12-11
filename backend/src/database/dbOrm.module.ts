@@ -16,9 +16,18 @@ import { AppRepository } from "../repository/app.repository";
                 if(driver !== 'postgres') {
                     throw new Error('Используйте postgres')
                 }
-                const dbUrl = new URL(config.get<string>('DATABASE_URL'));//достаем url и сохраняем в переменную
-                dbUrl.username = config.get<string>('DATABASE_USERNAME')//вручную кладем (перезаписываем) в url наши логин и пароль из env
-                dbUrl.password = config.get<string>('DATABASE_PASSWORD')//иначе pg идет в DATABASE_URL и ищет там пароль -> не находит -> сервер не подключается к бд
+                const url = config.get<string>('DATABASE_URL'); //достаем url и проверяем
+                if(!url) {
+                    throw new Error('Url-адрес базы данных не задан в .env')
+                }
+                const dbUrl = new URL(url); //в случае успеха сохраняем в переменную
+                const username = config.get<string>('DATABASE_USERNAME');
+                const password = config.get<string>('DATABASE_PASSWORD');
+                if(!username || !password) {
+                    throw new Error('Некорректные логин и пароль от БД в .env')
+                }
+                dbUrl.username = username//вручную кладем в url наши логин и пароль из env
+                dbUrl.password = password//иначе pg идет в DATABASE_URL и ищет там пароль -> не находит -> сервер не подключается к бд
                 return {
                 type: driver,
                 url: dbUrl.toString(),
