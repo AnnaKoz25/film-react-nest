@@ -8,9 +8,9 @@ export abstract class FilmsRepository {
 
   abstract findFilmById(id: string): Promise<IFilm | null>;
 
-  abstract takeSeat(
+  abstract takeSeats(
     filmId: string,
     sessionId: string,
-    seat: string,
+    seats: string[],
   ): Promise<boolean>;
 }
