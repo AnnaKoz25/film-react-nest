@@ -1,6 +1,5 @@
 import {
   BadRequestException,
-  ConflictException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -17,31 +16,31 @@ export class OrderService {
   constructor(private readonly repository: FilmsRepository) {}
 
   async orderTickets(dtoReq: createOrderDtoReq) {
-    const resultItems: ResultDto[] = [];
+    const filmId = dtoReq.tickets[0].film; //сеанс можно выбрать только один (исходя из фронтенда), поэтому в tickets у всех билетов будет одинаковый filmId и sessionId
+    const sessionId = dtoReq.tickets[0].session; //поэтому нет смысла проверять filmId и sessionId у каждого билета и мы просто берем первый, потому что хоть 1 элемент там должен быть, иначе проверки в dto не прошли бы
+    const film = await this.repository.findFilmById(filmId);
+    if (!film) {
+      throw new NotFoundException('Фильм не найден');
+    }
+    const session = film.schedule.find((el) => el.id === sessionId);
+    if (!session) {
+      throw new NotFoundException('Сеанс не найден');
+    }
     for (const ticket of dtoReq.tickets) {
-      const film = await this.repository.findFilmById(ticket.film);
-      if (!film) {
-        throw new NotFoundException('Фильм не найден');
-      }
-      const session = film.schedule.find((el) => el.id === ticket.session);
-      if (!session) {
-        throw new NotFoundException('Сеанс не найден');
-      }
-
-      if (ticket.row > session.rows || ticket.seat > session.seats) {
+      if (
+        ticket.row < 1 ||
+        ticket.row > session.rows ||
+        ticket.seat < 1 ||
+        ticket.seat > session.seats
+      ) {
         throw new BadRequestException();
       }
-      const seatCoordinate = `${ticket.row}:${ticket.seat}`;
-      const isNotTaken = await this.repository.takeSeat(
-        ticket.film,
-        ticket.session,
-        seatCoordinate,
-      );
-      if (!isNotTaken) {
-        throw new ConflictException('Место занято');
-      }
-      resultItems.push(ticketToDto(ticket));
     }
+    const seats = dtoReq.tickets.map((el) => `${el.row}:${el.seat}`);
+    await this.repository.takeSeats(filmId, sessionId, seats);
+    const resultItems: ResultDto[] = dtoReq.tickets.map((el) =>
+      ticketToDto(el),
+    );
     const result: createOrderDtoRes = {
       total: resultItems.length,
       items: resultItems,

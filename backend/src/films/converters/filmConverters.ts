@@ -1,6 +1,6 @@
 import { FilmsDto } from '../dto/films.dto';
 import { SessionsDto } from '../dto/sessions.dto';
-import { IFilm, ISchedule } from '../schemas/film.schema';
+import { IFilm, ISchedule } from '../types/types';
 
 export const filmsToDto = (films: IFilm[]): FilmsDto => {
   //для отправки на клиент всех фильмов
