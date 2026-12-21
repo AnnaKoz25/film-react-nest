@@ -5,7 +5,7 @@ import { DevLogger } from './logger/dev.logger';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
-    bufferLogs: true
+    bufferLogs: true,
   });
   app.setGlobalPrefix('api/afisha');
   app.enableCors();

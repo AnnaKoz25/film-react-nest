@@ -1,49 +1,68 @@
-import {afterEach, beforeEach, describe, expect, it, jest} from '@jest/globals'
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  jest,
+} from '@jest/globals';
 import { TSKVLogger } from './tskv.logger';
 
 describe('TSKVLogger', () => {
-    let logger: TSKVLogger
-    beforeEach(() => {
-        logger = new TSKVLogger();
-    })
+  let logger: TSKVLogger;
+  beforeEach(() => {
+    logger = new TSKVLogger();
+  });
 
-    it('should be log', () => {
-        const spy = jest.spyOn(console, 'log').mockImplementation(() => {});
-        logger.log('test log')
-        expect(spy).toHaveBeenCalledWith('level=log\tmessage=test log\toptionalParams=\n')
-    })
+  it('should be log', () => {
+    const spy = jest.spyOn(console, 'log').mockImplementation(() => {});
+    logger.log('test log');
+    expect(spy).toHaveBeenCalledWith(
+      'level=log\tmessage=test log\toptionalParams=\n',
+    );
+  });
 
-    it('should be error', () => {
-        const spy = jest.spyOn(console, 'error').mockImplementation(() => {});
-        logger.error('test error')
-        expect(spy).toHaveBeenCalledWith('level=error\tmessage=test error\toptionalParams=\n');
-    })
+  it('should be error', () => {
+    const spy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    logger.error('test error');
+    expect(spy).toHaveBeenCalledWith(
+      'level=error\tmessage=test error\toptionalParams=\n',
+    );
+  });
 
-    it('should be warn', () => {
-        const spy = jest.spyOn(console, 'warn').mockImplementation(() => {})
-        logger.warn('test warn')
-        expect(spy).toHaveBeenCalledWith('level=warn\tmessage=test warn\toptionalParams=\n')
-    })
+  it('should be warn', () => {
+    const spy = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    logger.warn('test warn');
+    expect(spy).toHaveBeenCalledWith(
+      'level=warn\tmessage=test warn\toptionalParams=\n',
+    );
+  });
 
-    it('should be debug', () => {
-        const spy = jest.spyOn(console, 'debug').mockImplementation(() => {})
-        logger.debug('test debug')
-        expect(spy).toHaveBeenCalledWith('level=debug\tmessage=test debug\toptionalParams=\n')
-    })
+  it('should be debug', () => {
+    const spy = jest.spyOn(console, 'debug').mockImplementation(() => {});
+    logger.debug('test debug');
+    expect(spy).toHaveBeenCalledWith(
+      'level=debug\tmessage=test debug\toptionalParams=\n',
+    );
+  });
 
-    it('should be verbose', () => {
-        const spy = jest.spyOn(console, 'log').mockImplementation(() => {})
-        logger.verbose('test verbose')
-        expect(spy).toHaveBeenCalledWith('level=verbose\tmessage=test verbose\toptionalParams=\n')
-    })
+  it('should be verbose', () => {
+    const spy = jest.spyOn(console, 'log').mockImplementation(() => {});
+    logger.verbose('test verbose');
+    expect(spy).toHaveBeenCalledWith(
+      'level=verbose\tmessage=test verbose\toptionalParams=\n',
+    );
+  });
 
-    it('optionalParams is not empty', () => {
-        const spy = jest.spyOn(console, 'log').mockImplementation(() => {})
-        logger.log('test log', 'test optionalParams')
-        expect(spy).toHaveBeenCalledWith('level=log\tmessage=test log\toptionalParams=["test optionalParams"]\n')
-    })
+  it('optionalParams is not empty', () => {
+    const spy = jest.spyOn(console, 'log').mockImplementation(() => {});
+    logger.log('test log', 'test optionalParams');
+    expect(spy).toHaveBeenCalledWith(
+      'level=log\tmessage=test log\toptionalParams=["test optionalParams"]\n',
+    );
+  });
 
-    afterEach(() => {
-        jest.restoreAllMocks();
-    })
-})
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+});
