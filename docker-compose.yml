@@ -1,0 +1,52 @@
+services:
+  frontend:
+    build: "./frontend"
+    #image: "ghcr.io/.../film-frontend:latest"
+    restart: "no"
+    volumes:
+      - frontend_dist:/volume #должно совпадать (совпадает) с CMD из докерфайла
+
+  backend:
+    build: "./backend"
+    #image: "ghcr.io/.../film-backend:latest"
+    restart: "unless-stopped"
+    env_file: .env
+    depends_on:
+      - database
+
+  database:
+    image: "postgres:19"
+    restart: "unless-stopped"
+    env_file: .env
+    volumes:
+      - pgdata:/var/lib/postgresql #взяли путь из документации
+      
+  nginx:
+    build: "./nginx"
+    #image: "ghcr.io/.../film-nginx:latest"
+    ports:
+      - "80:80"
+    restart: "unless-stopped"
+    depends_on:
+      frontend:
+        condition: service_completed_successfully #контейнер должен завершиться успешно, только тогда берем dist
+      backend:
+        condition: service_started #контейнер должен быть запущен
+    volumes:
+      - frontend_dist:/usr/share/nginx/html:ro #то, что указали в конфиге nginx, только для чтения
+
+  pgadmin:
+    image: "dpage/pgadmin4"
+    env_file: .env
+    ports:
+      - "8080:80"
+    restart: "unless-stopped"
+    depends_on:
+      - database
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin #взяли путь из документации
+
+volumes: #эти папки (тома) создадутся внутри докера, он сам ими управляет, на сервере в ос не будут видны, named-подход
+  frontend_dist:
+  pgdata:
+  pgadmin_data:
