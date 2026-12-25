@@ -20,21 +20,23 @@ jobs:
         registry: ghcr.io
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
+    - name: to lower case
+      run: echo "OWNER_LC=$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
     - name: build and push for backend
       uses: docker/build-push-action@v6
       with:
         context: ./backend
         push: true
-        tags: ghcr.io/${{ github.repository_owner }}/film-backend:latest
+        tags: ghcr.io/${{ env.OWNER_LC }}/film-backend:latest
     - name: build and push for frontend
       uses: docker/build-push-action@v6
       with:
         context: ./frontend
         push: true
-        tags: ghcr.io/${{ github.repository_owner }}/film-frontend:latest
+        tags: ghcr.io/${{ env.OWNER_LC }}/film-frontend:latest
     - name: build and push for nginx
       uses: docker/build-push-action@v6
       with:
         context: ./nginx
         push: true
-        tags: ghcr.io/${{ github.repository_owner }}/film-nginx:latest
+        tags: ghcr.io/${{ env.OWNER_LC }}/film-nginx:latest
