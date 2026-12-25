@@ -1,14 +1,14 @@
 services:
   frontend:
     build: "./frontend"
-    #image: "ghcr.io/.../film-frontend:latest"
+    image: "ghcr.io/annakoz25/film-frontend:latest"
     restart: "no"
     volumes:
       - frontend_dist:/volume #должно совпадать (совпадает) с CMD из докерфайла
 
   backend:
     build: "./backend"
-    #image: "ghcr.io/.../film-backend:latest"
+    image: "ghcr.io/annakoz25/film-backend:latest"
     restart: "unless-stopped"
     env_file: .env
     depends_on:
@@ -23,7 +23,7 @@ services:
       
   nginx:
     build: "./nginx"
-    #image: "ghcr.io/.../film-nginx:latest"
+    image: "ghcr.io/annakoz25/film-nginx:latest"
     ports:
       - "80:80"
     restart: "unless-stopped"
