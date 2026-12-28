@@ -1,5 +1,7 @@
 # FILM!
 
+Ссылка на приложение: http://annakoz-pr-film.nomorepartiessite.ru/
+
 ## Установка
 
 ### MongoDB
