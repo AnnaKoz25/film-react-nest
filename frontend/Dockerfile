@@ -11,5 +11,5 @@ WORKDIR /frontend
 #копируем то, что собрал предыдущий этап
 COPY --from=builder /frontend/dist ./dist/
 #запускаем shell и указываем, что строка далее - это команда, которую надо выполнить
-#команда копирует все папки со всеми файлами из dist (то, что собрал builder) в /volume
-CMD ["sh", "-c", "cp -r /frontend/dist/* /volume/"]
+#команда удаляет старые ассеты, а потом копирует все папки со всеми файлами из dist (то, что собрал builder) в /volume
+CMD ["sh", "-c", "rm -rf /volume/* && cp -r /frontend/dist/* /volume/"]
