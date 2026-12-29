@@ -62,6 +62,30 @@ describe('TSKVLogger', () => {
     );
   });
 
+  it('correct output with undefined', () => {
+    const spy = jest.spyOn(console, 'log').mockImplementation(() => {});
+    logger.log(undefined);
+    expect(spy).toHaveBeenCalledWith(
+      'level=log\tmessage=undefined\toptionalParams=\n',
+    );
+  });
+
+  it('correct output with object', () => {
+    const spy = jest.spyOn(console, 'log').mockImplementation(() => {});
+    logger.log({ number: 1 });
+    expect(spy).toHaveBeenCalledWith(
+      'level=log\tmessage={"number":1}\toptionalParams=\n',
+    );
+  });
+
+  it('correct TSKV-format', () => {
+    const spy = jest.spyOn(console, 'log').mockImplementation(() => {});
+    logger.log('testLine1\ttestLine2\ntestNewLine');
+    expect(spy).toHaveBeenCalledWith(
+      'level=log\tmessage=testLine1 testLine2 testNewLine\toptionalParams=\n',
+    );
+  });
+
   afterEach(() => {
     jest.restoreAllMocks();
   });
